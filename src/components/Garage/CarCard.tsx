@@ -9,7 +9,8 @@ export interface Vehicle {
   model: string;
   price: number;
   mileage: number;
-  thumbnail: string;
+  thumbnail?: string;
+  thumbnailVideo?: string;
   fitScore?: number;
 }
 
@@ -28,7 +29,7 @@ export function CarCard({
   onToggleSave,
   onViewDetails,
 }: CarCardProps) {
-  const { vin, year, make, model, price, mileage, thumbnail } = vehicle;
+  const { vin, year, make, model, price, mileage, thumbnail, thumbnailVideo } = vehicle;
   const scoreToShow = fitScore ?? vehicle.fitScore;
 
   return (
@@ -36,12 +37,25 @@ export function CarCard({
       className="flex heigh-24 w-full gap-3 rounded-2xl border border-[#E0E4EC] bg-white p-4 shadow-md transition hover:-translate-y-0.5 hover:border-[#C5CCD8] hover:shadow-lg"
     >
       <div className="relative h-42 w-42 overflow-hidden rounded-lg bg-slate-100">
-        <img
-          src={thumbnail}
-          alt={`${year} ${make} ${model}`}
-          className="h-full w-full object-cover"
-          loading="lazy"
-        />
+        {thumbnailVideo ? (
+          <video
+            src={thumbnailVideo}
+            className="h-full w-full object-cover"
+            autoPlay
+            loop
+            muted
+            playsInline
+          />
+        ) : thumbnail ? (
+          <img
+            src={thumbnail}
+            alt={`${year} ${make} ${model}`}
+            className="h-full w-full object-cover"
+            loading="lazy"
+          />
+        ) : (
+          <div className="h-full w-full bg-slate-100" />
+        )}
       </div>
       <div className="flex flex-1 flex-col justify-between gap-2">
         <div className="flex items-start justify-between gap-2">

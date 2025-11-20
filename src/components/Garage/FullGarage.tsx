@@ -25,13 +25,13 @@ export function FullGarage({
   onViewDetails,
   onMinimize,
 }: FullGarageProps) {
-  const hero = vehicles[0];
+  const hero = vehicles[2];
   const [frameIndex, setFrameIndex] = useState(0);
   const garageCtaClass =
     "inline-flex items-center justify-center rounded-full bg-[#003366] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#004C99] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#003366]";
 
   const exteriorFrames = useMemo(() => {
-    const fallback = hero ? hero.thumbnail : PLACEHOLDER_IMAGE;
+    const fallback = hero ? hero.thumbnailVideo : PLACEHOLDER_IMAGE;
     const media = hero?.exterior360?.length
       ? hero.exterior360
       : hero?.interior360?.length
@@ -40,10 +40,10 @@ export function FullGarage({
     return media.length ? media : [fallback];
   }, [hero]);
 
-  const exteriorFrame = useMemo(
-    () => exteriorFrames[(frameIndex + exteriorFrames.length) % exteriorFrames.length],
-    [exteriorFrames, frameIndex],
-  );
+  const exteriorFrame = useMemo(() => {
+    if (!exteriorFrames.length) return PLACEHOLDER_IMAGE;
+    return exteriorFrames[(frameIndex + exteriorFrames.length) % exteriorFrames.length] ?? PLACEHOLDER_IMAGE;
+  }, [exteriorFrames, frameIndex]);
 
   const shareHero = async () => {
     if (!hero) return;
@@ -136,7 +136,7 @@ export function FullGarage({
             </div>
           </div>
           <div className="relative overflow-hidden rounded-2xl border border-[#E0E4EC] bg-white shadow-md">
-            {exteriorFrame.toLowerCase().endsWith(".mp4") ? (
+            {typeof exteriorFrame === "string" && exteriorFrame.toLowerCase().endsWith(".mp4") ? (
               <video
                 key={hero.vin}
                 src={exteriorFrame}
@@ -150,7 +150,7 @@ export function FullGarage({
             ) : (
               <div className="h-full w-full bg-slate-100">
                 <img
-                  src={exteriorFrame}
+                  src={typeof exteriorFrame === "string" ? exteriorFrame : PLACEHOLDER_IMAGE}
                   alt={`${hero.make} ${hero.model} 360 view`}
                   className="h-full w-full object-cover"
                   loading="lazy"
@@ -161,7 +161,7 @@ export function FullGarage({
               <div className="absolute bottom-4 right-4 flex flex-col items-end gap-2">
                 <SaveButton
                   active={savedChecker(hero.vin)}
-                  onToggle={() => onToggleSave(hero.vin)}
+                  onToggleSave={() => onToggleSave(hero.vin)}
                   label="Save vehicle"
                   className="pointer-events-auto"
                 />

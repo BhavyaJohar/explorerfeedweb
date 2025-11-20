@@ -16,9 +16,9 @@
     "title": "Mountain Truck",
     "videoUrl": "/videos/Truck.mp4",
     "recommendations": [
-      { "vin": "1FTFW1E52PFC12345", "fitScore": 0.82 },
-      { "vin": "1C4RJFBG8HC333333", "fitScore": 0.8 },
-      { "vin": "5YJ3E1EA7JF123456", "fitScore": 0.9 }
+      { "vin": "1FTER4EH2MLD22466", "fitScore": 0.82 },
+      { "vin": "1C6SRFLP8SN594537", "fitScore": 0.8 },
+      { "vin": "5TFCZ5AN0LX215304", "fitScore": 0.9 }
     ]
   }
 ]
