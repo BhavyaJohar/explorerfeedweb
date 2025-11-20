@@ -79,7 +79,20 @@ export default function ExplorePage() {
     );
   };
 
+  const externalVDP: Record<string, string> = {
+    "1C6SRFLP8SN594537": "https://www.carmax.com/car/26746668", // Ram
+    "1FTER4EH2MLD22466": "https://www.carmax.com/car/27647160", // Ford
+    "5TFCZ5AN0LX215304": "https://www.carmax.com/car/27843396", // Toyota
+    "WA1EAAFY8N2014238": "https://www.carmax.com/car/28041769", // Audi 
+    "WP1AB2A57MLB30607": "https://www.carmax.com/car/27751542", // Porsche
+  };
+
   const handleViewDetails = (vin: string) => {
+    const external = externalVDP[vin];
+    if (external) {
+      window.open(external, "_blank", "noopener,noreferrer");
+      return;
+    }
     router.push(`/vehicle/${vin}`);
   };
 

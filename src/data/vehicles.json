@@ -43,5 +43,35 @@
     "exterior360": [],
     "interior360": [],
     "fitScore": 0.93
+  },
+  {
+    "vin": "WA1EAAFY8N2014238",
+    "year": 2022,
+    "make": "Audi",
+    "model": "Q5",
+    "price": 31998,
+    "mileage": 40000,
+
+    "thumbnailVideo": "/videos/Audi.mp4",
+
+    "gallery": [],
+    "exterior360": [],
+    "interior360": [],
+    "fitScore": 0.85
+  },
+  {
+    "vin": "WP1AB2A57MLB30607",
+    "year": 2021,
+    "make": "Porsche",
+    "model": "Macan S",
+    "price": 42998,
+    "mileage": 46000,
+
+    "thumbnailVideo": "/videos/Porsche.mp4",
+
+    "gallery": [],
+    "exterior360": [],
+    "interior360": [],
+    "fitScore": 0.81
   }
 ]

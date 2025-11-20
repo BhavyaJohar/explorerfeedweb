@@ -5,9 +5,9 @@
     "title": "Subaru Trail",
     "videoUrl": "/videos/Subaru.mp4",
     "recommendations": [
-      { "vin": "1C4RJFBG8HC333333", "fitScore": 0.84 },
-      { "vin": "1FTFW1E52PFC12345", "fitScore": 0.81 },
-      { "vin": "3N1AB7AP6KY222222", "fitScore": 0.78 }
+      { "vin": "1FTER4EH2MLD22466", "fitScore": 0.82 },
+      { "vin": "WA1EAAFY8N2014238", "fitScore": 0.85 },
+      { "vin": "WP1AB2A57MLB30607", "fitScore": 0.87 }
     ]
   },
   {
