@@ -73,5 +73,20 @@
     "exterior360": [],
     "interior360": [],
     "fitScore": 0.81
+  },
+  {
+    "vin": "JF2SKADC0PH442139",
+    "year": 2023,
+    "make": "Subaru",
+    "model": "Forester Premium",
+    "price": 30998,
+    "mileage": 7000,
+
+    "thumbnailVideo": "/videos/Subaru_Forester.mp4",
+
+    "gallery": [],
+    "exterior360": [],
+    "interior360": [],
+    "fitScore": 0.78
   }
 ]
