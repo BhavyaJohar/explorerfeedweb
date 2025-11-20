@@ -32,7 +32,7 @@ export default function ExplorePage() {
     }
   });
 
-  const videos = videosData as VideoItem[];
+  const videos = (videosData as VideoItem[]).filter((video) => video.type === "lifestyle");
   const vehicles = vehiclesData as VehicleWithOptional360[];
 
   useEffect(() => {

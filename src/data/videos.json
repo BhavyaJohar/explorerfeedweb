@@ -1,71 +1,24 @@
 [
   {
-    "id": "lifestyle-escape",
+    "id": "lifestyle-subaru",
     "type": "lifestyle",
-    "title": "Weekend Escape",
-    "videoUrl": "https://cdn.coverr.co/videos/coverr-driving-through-the-city-2138/1080p.mp4",
-    "recommendations": [
-      { "vin": "5YJ3E1EA7JF123456", "fitScore": 0.9 },
-      { "vin": "WBA5R1C52JF999888", "fitScore": 0.87 },
-      { "vin": "1C4RJFBG8HC333333", "fitScore": 0.84 }
-    ]
-  },
-  {
-    "id": "lifestyle-sunrise",
-    "type": "lifestyle",
-    "title": "Sunrise Drive",
-    "videoUrl": "https://cdn.coverr.co/videos/coverr-driving-into-the-sunrise-8273/1080p.mp4",
-    "recommendations": [
-      { "vin": "1FTFW1E52PFC12345", "fitScore": 0.82 },
-      { "vin": "1HGCV1F3XMA111111", "fitScore": 0.8 },
-      { "vin": "5YJ3E1EA7JF123456", "fitScore": 0.91 }
-    ]
-  },
-  {
-    "id": "lifestyle-coast",
-    "type": "lifestyle",
-    "title": "Coastal Cruise",
-    "videoUrl": "https://cdn.coverr.co/videos/coverr-driving-along-the-coast-7425/1080p.mp4",
-    "recommendations": [
-      { "vin": "1C4RJFBG8HC333333", "fitScore": 0.83 },
-      { "vin": "3N1AB7AP6KY222222", "fitScore": 0.76 },
-      { "vin": "1FTFW1E52PFC12345", "fitScore": 0.81 }
-    ]
-  },
-  {
-    "id": "inventory-tesla",
-    "type": "inventory",
-    "title": "Tesla Model 3 Walkaround",
-    "vin": "5YJ3E1EA7JF123456",
-    "videoUrl": "https://cdn.coverr.co/videos/coverr-driving-a-green-sports-car-4208/1080p.mp4",
-    "recommendations": [
-      { "vin": "5YJ3E1EA7JF123456", "fitScore": 0.9 },
-      { "vin": "WBA5R1C52JF999888", "fitScore": 0.86 },
-      { "vin": "1HGCV1F3XMA111111", "fitScore": 0.8 }
-    ]
-  },
-  {
-    "id": "inventory-f150",
-    "type": "inventory",
-    "title": "Ford F-150 POV",
-    "vin": "1FTFW1E52PFC12345",
-    "videoUrl": "https://cdn.coverr.co/videos/coverr-off-road-experience-9096/1080p.mp4",
-    "recommendations": [
-      { "vin": "1FTFW1E52PFC12345", "fitScore": 0.82 },
-      { "vin": "1C4RJFBG8HC333333", "fitScore": 0.84 },
-      { "vin": "3N1AB7AP6KY222222", "fitScore": 0.76 }
-    ]
-  },
-  {
-    "id": "inventory-jeep",
-    "type": "inventory",
-    "title": "Jeep Grand Cherokee Trail",
-    "vin": "1C4RJFBG8HC333333",
-    "videoUrl": "https://cdn.coverr.co/videos/coverr-black-suv-2831/1080p.mp4",
+    "title": "Subaru Trail",
+    "videoUrl": "/videos/Subaru.mp4",
     "recommendations": [
       { "vin": "1C4RJFBG8HC333333", "fitScore": 0.84 },
       { "vin": "1FTFW1E52PFC12345", "fitScore": 0.81 },
-      { "vin": "3N1AB7AP6KY222222", "fitScore": 0.75 }
+      { "vin": "3N1AB7AP6KY222222", "fitScore": 0.78 }
+    ]
+  },
+  {
+    "id": "lifestyle-truck",
+    "type": "lifestyle",
+    "title": "Mountain Truck",
+    "videoUrl": "/videos/Truck.mp4",
+    "recommendations": [
+      { "vin": "1FTFW1E52PFC12345", "fitScore": 0.82 },
+      { "vin": "1C4RJFBG8HC333333", "fitScore": 0.8 },
+      { "vin": "5YJ3E1EA7JF123456", "fitScore": 0.9 }
     ]
   }
 ]

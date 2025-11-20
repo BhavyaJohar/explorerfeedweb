@@ -30,29 +30,26 @@ export function FullGarage({
 
   const exteriorFrames = useMemo(() => {
     const fallback = hero ? hero.thumbnail : PLACEHOLDER_IMAGE;
-    return hero?.exterior360 ?? hero?.gallery ?? [fallback];
-  }, [hero]);
-  const interiorFrames = useMemo(() => {
-    const fallback = hero ? hero.thumbnail : PLACEHOLDER_IMAGE;
-    return hero?.interior360 ?? hero?.gallery ?? [fallback];
+    const media = hero?.exterior360?.length
+      ? hero.exterior360
+      : hero?.interior360?.length
+        ? hero.interior360
+        : [];
+    return media.length ? media : [fallback];
   }, [hero]);
 
   const exteriorFrame = useMemo(
     () => exteriorFrames[(frameIndex + exteriorFrames.length) % exteriorFrames.length],
     [exteriorFrames, frameIndex],
   );
-  const interiorFrame = useMemo(
-    () => interiorFrames[(frameIndex + interiorFrames.length) % interiorFrames.length],
-    [frameIndex, interiorFrames],
-  );
 
   useEffect(() => {
-    const maxFrames = Math.max(exteriorFrames.length, interiorFrames.length, 1);
+    const maxFrames = Math.max(exteriorFrames.length, 1);
     const id = setInterval(() => {
       setFrameIndex((f) => (f + 1) % maxFrames);
     }, 1800);
     return () => clearInterval(id);
-  }, [exteriorFrames.length, interiorFrames.length]);
+  }, [exteriorFrames.length]);
 
   return (
     <section className="flex h-full w-full animate-[slideIn_280ms_ease-out] flex-col gap-6 rounded-3xl border border-[#E0E4EC] bg-white p-6 md:p-7 shadow-lg">
@@ -74,7 +71,7 @@ export function FullGarage({
 
       {hero ? (
         <div className="grid gap-5 md:grid-cols-2">
-          <div className="space-y-4 rounded-2xl bg-[#F5F7FA] p-5">
+          <div className="flex h-full flex-col gap-3 rounded-2xl bg-[#F5F7FA] p-5">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs uppercase tracking-wide text-gray-500">
@@ -86,29 +83,53 @@ export function FullGarage({
               </div>
               {hero.fitScore !== undefined && <FitScoreBadge score={hero.fitScore} />}
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              <FrameCard title="360° Exterior" imageUrl={exteriorFrame} />
-              <FrameCard title="360° Interior" imageUrl={interiorFrame} />
+            <button
+              type="button"
+              onClick={() => onViewDetails(hero.vin)}
+              className={garageCtaClass}
+            >
+              View Details
+            </button>
+            <div className="flex flex-1 flex-col gap-3 rounded-2xl border border-[#E0E4EC] bg-white p-4 shadow-md">
+              <p className="text-sm font-semibold text-[#111827]">Fit Score Overview</p>
+              <p className="text-sm text-gray-600">
+                Based on your browsing behavior, we surface high-fit matches across our inventory. Scores refresh as you change videos.
+              </p>
+              <div className="flex items-center gap-3">
+                <div className="h-2 flex-1 rounded-full bg-gray-200">
+                  <div
+                    className="h-full rounded-full bg-[#1FBF97] transition-[width]"
+                    style={{ width: `${((hero.fitScore ?? 0.8) * 100).toFixed(0)}%` }}
+                  />
+                </div>
+                <span className="text-xs font-semibold text-gray-600">
+                  {Math.round((hero.fitScore ?? 0.8) * 100)}%
+                </span>
+              </div>
             </div>
           </div>
-          <div className="flex flex-col gap-3 rounded-2xl bg-[#F5F7FA] p-5">
-            <p className="text-sm font-semibold text-[#111827]">
-              Fit Score Overview
-            </p>
-            <p className="text-sm text-gray-600">
-              Based on your browsing behavior, we surface high-fit matches across our inventory. Scores refresh as you change videos.
-            </p>
-            <div className="flex items-center gap-3">
-              <div className="h-2 flex-1 rounded-full bg-gray-200">
-                <div
-                  className="h-full rounded-full bg-[#1FBF97] transition-[width]"
-                  style={{ width: `${((hero.fitScore ?? 0.8) * 100).toFixed(0)}%` }}
+          <div className="relative overflow-hidden rounded-2xl border border-[#E0E4EC] bg-white shadow-md">
+            {exteriorFrame.toLowerCase().endsWith(".mp4") ? (
+              <video
+                key={hero.vin}
+                src={exteriorFrame}
+                className="h-full w-full object-cover"
+                autoPlay
+                loop
+                muted
+                playsInline
+                poster={hero.thumbnail}
+              />
+            ) : (
+              <div className="h-full w-full bg-slate-100">
+                <img
+                  src={exteriorFrame}
+                  alt={`${hero.make} ${hero.model} 360 view`}
+                  className="h-full w-full object-cover"
+                  loading="lazy"
                 />
               </div>
-              <span className="text-xs font-semibold text-gray-600">
-                {Math.round((hero.fitScore ?? 0.8) * 100)}%
-              </span>
-            </div>
+            )}
           </div>
         </div>
       ) : (
@@ -140,27 +161,5 @@ export function FullGarage({
         </div>
       </div>
     </section>
-  );
-}
-
-interface FrameCardProps {
-  title: string;
-  imageUrl: string;
-}
-
-function FrameCard({ title, imageUrl }: FrameCardProps) {
-  return (
-    <div className="relative h-48 overflow-hidden rounded-2xl border border-[#E0E4EC] bg-white shadow-md">
-      <img
-        src={imageUrl}
-        alt={title}
-        className="h-full w-full object-cover"
-        loading="lazy"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-      <div className="absolute left-3 bottom-3 rounded-full bg-black/70 px-3 py-1 text-xs font-semibold text-white">
-        {title}
-      </div>
-    </div>
   );
 }

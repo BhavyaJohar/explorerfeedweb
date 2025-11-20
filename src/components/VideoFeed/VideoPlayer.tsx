@@ -66,6 +66,7 @@ export function VideoPlayer({
   };
 
   const targetVin = saveVin ?? video.vin;
+  const [likes, setLikes] = useState(0);
 
   return (
     <div className="relative flex w-full items-center justify-center">
@@ -130,6 +131,24 @@ export function VideoPlayer({
               onClick={handleShare}
               className="pointer-events-auto"
             />
+            <IconButton
+              icon={
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="h-5 w-5"
+                >
+                  <path d="M12.1 18.55S5 14 5 8.5C5 6 7 4 9.5 4c1.54 0 3.04.99 3.57 2.36h.86C13.46 4.99 14.96 4 16.5 4 19 4 21 6 21 8.5c0 5.5-7.1 10.05-7.1 10.05a1 1 0 0 1-1.1 0Z" />
+                </svg>
+              }
+              label="Like"
+              onClick={() => setLikes((n) => n + 1)}
+              className="pointer-events-auto"
+            />
+            <div className="pointer-events-none text-xs font-semibold text-white drop-shadow">
+              {likes} likes
+            </div>
           </div>
 
           <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
