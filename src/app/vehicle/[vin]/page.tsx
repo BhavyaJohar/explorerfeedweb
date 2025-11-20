@@ -37,11 +37,13 @@ export default function VehiclePage({ params }: VehiclePageProps) {
       <div className="mt-4 rounded-3xl border border-[#E0E4EC] bg-white p-6 shadow-lg">
         <div className="flex flex-col gap-6 md:flex-row">
           <div className="grid flex-1 grid-cols-2 gap-3">
-            {(vehicle.gallery ?? [vehicle.thumbnail]).slice(0, 4).map((src: string) => (
-              <div key={src} className="relative h-32 overflow-hidden rounded-lg bg-slate-100">
-                <img src={src} alt={vehicle.model} className="h-full w-full object-cover" />
-              </div>
-            ))}
+            {(vehicle.gallery ?? (vehicle.thumbnail ? [vehicle.thumbnail] : [])).slice(0, 4).map((src) =>
+              src ? (
+                <div key={src} className="relative h-32 overflow-hidden rounded-lg bg-slate-100">
+                  <img src={src} alt={vehicle.model} className="h-full w-full object-cover" />
+                </div>
+              ) : null,
+            )}
           </div>
           <div className="flex-1 space-y-3">
             <p className="text-xs uppercase tracking-wide text-gray-500">Vehicle Detail</p>

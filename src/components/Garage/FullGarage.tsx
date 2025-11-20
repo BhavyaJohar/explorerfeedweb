@@ -161,7 +161,7 @@ export function FullGarage({
               <div className="absolute bottom-4 right-4 flex flex-col items-end gap-2">
                 <SaveButton
                   active={savedChecker(hero.vin)}
-                  onToggleSave={() => onToggleSave(hero.vin)}
+                  onToggle={() => onToggleSave(hero.vin)}
                   label="Save vehicle"
                   className="pointer-events-auto"
                 />

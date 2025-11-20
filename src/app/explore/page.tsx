@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import videosData from "@/data/videos.json";
 import vehiclesData from "@/data/vehicles.json";
@@ -18,6 +18,14 @@ type VehicleWithOptional360 = Vehicle & {
 };
 
 export default function ExplorePage() {
+  return (
+    <Suspense fallback={<div className="p-6 text-sm text-gray-600">Loading explore…</div>}>
+      <ExploreContent />
+    </Suspense>
+  );
+}
+
+function ExploreContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -35,17 +43,17 @@ export default function ExplorePage() {
   const videos = (videosData as VideoItem[]).filter((video) => video.type === "lifestyle");
   const vehicles = vehiclesData as VehicleWithOptional360[];
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    localStorage.setItem("savedCars", JSON.stringify(savedCars));
-  }, [savedCars]);
-
   const vehiclesByVin = useMemo(() => {
     return vehicles.reduce<Record<string, VehicleWithOptional360>>((acc, vehicle) => {
       acc[vehicle.vin] = vehicle;
       return acc;
     }, {});
   }, [vehicles]);
+  // Persist saves
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    localStorage.setItem("savedCars", JSON.stringify(savedCars));
+  }, [savedCars]);
 
   const currentVideo = videos[currentIndex];
 
@@ -55,7 +63,7 @@ export default function ExplorePage() {
         ?.map((rec) => {
           const vehicle = vehiclesByVin[rec.vin];
           if (!vehicle) return null;
-          return { ...vehicle, fitScore: rec.fitScore };
+          return { ...vehicle, fitScore: rec.fitScore } as VehicleWithOptional360;
         })
         .filter((vehicle): vehicle is VehicleWithOptional360 => Boolean(vehicle)) ?? [],
     [vehiclesByVin],
@@ -119,48 +127,50 @@ export default function ExplorePage() {
 
   return (
     <LayoutContainer>
-      <div className="mx-auto flex w-full min-h-[calc(100vh-72px)] max-w-7xl flex-col gap-6 px-8 py-6">
-        <div className="flex h-full flex-1 gap-6">
-          <div
-            className={`transition-all duration-300 ease-out ${
-              garageOpen ? "w-0 opacity-0" : "basis-3/5 opacity-100"
-            }`}
-          >
-            {!garageOpen && (
-              <div className="flex min-h-[calc(100vh-96px)] items-center justify-center">
-                <VideoFeed
-                  videos={videos}
-                  currentIndex={currentIndex}
-                  onIndexChange={setCurrentIndex}
-                  onToggleSave={handleToggleSave}
-                  isSaved={isSaved}
-                />
-              </div>
-            )}
-          </div>
+      <Suspense fallback={<div className="p-6 text-sm text-gray-600">Loading explore…</div>}>
+        <div className="mx-auto flex w-full min-h-[calc(100vh-72px)] max-w-7xl flex-col gap-6 px-8 py-6">
+          <div className="flex h-full flex-1 gap-6">
+            <div
+              className={`transition-all duration-300 ease-out ${
+                garageOpen ? "w-0 opacity-0" : "basis-3/5 opacity-100"
+              }`}
+            >
+              {!garageOpen && (
+                <div className="flex min-h-[calc(100vh-96px)] items-center justify-center">
+                  <VideoFeed
+                    videos={videos}
+                    currentIndex={currentIndex}
+                    onIndexChange={setCurrentIndex}
+                    onToggleSave={handleToggleSave}
+                    isSaved={isSaved}
+                  />
+                </div>
+              )}
+            </div>
 
-          <div className={garageOpen ? "basis-full" : "basis-2/5"}>
-            {garageOpen ? (
-              <FullGarage
-                key={garageVehiclesToRender[0]?.vin ?? "full-garage"}
-                vehicles={garageVehiclesToRender as VehicleWithOptional360[]}
-                savedChecker={isSaved}
-                onToggleSave={handleToggleSave}
-                onViewDetails={handleViewDetails}
-                onMinimize={() => handleGarageToggle(false)}
-              />
-            ) : (
-              <MiniGarage
-                vehicles={recommendedVehicles}
-                onExpand={() => handleGarageToggle(true)}
-                savedChecker={isSaved}
-                onToggleSave={handleToggleSave}
-                onViewDetails={handleViewDetails}
-              />
-            )}
+            <div className={garageOpen ? "basis-full" : "basis-2/5"}>
+              {garageOpen ? (
+                <FullGarage
+                  key={garageVehiclesToRender[0]?.vin ?? "full-garage"}
+                  vehicles={garageVehiclesToRender as VehicleWithOptional360[]}
+                  savedChecker={isSaved}
+                  onToggleSave={handleToggleSave}
+                  onViewDetails={handleViewDetails}
+                  onMinimize={() => handleGarageToggle(false)}
+                />
+              ) : (
+                <MiniGarage
+                  vehicles={recommendedVehicles}
+                  onExpand={() => handleGarageToggle(true)}
+                  savedChecker={isSaved}
+                  onToggleSave={handleToggleSave}
+                  onViewDetails={handleViewDetails}
+                />
+              )}
+            </div>
           </div>
         </div>
-      </div>
+      </Suspense>
     </LayoutContainer>
   );
 }
