@@ -114,7 +114,7 @@ export default function ExplorePage() {
             }`}
           >
             {!garageOpen && (
-              <div className="flex h-[calc(100vh-96px)] items-center justify-center">
+              <div className="flex min-h-[calc(100vh-96px)] items-center justify-center">
                 <VideoFeed
                   videos={videos}
                   currentIndex={currentIndex}

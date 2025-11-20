@@ -7,6 +7,8 @@ const PLACEHOLDER_IMAGE =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='600' height='400' fill='%23e2e8f0'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23474d5c' font-family='Arial' font-size='24'>Preview</text></svg>";
 import { CarCard, Vehicle } from "./CarCard";
 import { FitScoreBadge } from "./FitScoreBadge";
+import { SaveButton } from "../UI/SaveButton";
+import { IconButton } from "../UI/IconButton";
 
 interface FullGarageProps {
   vehicles: Array<Vehicle & { fitScore?: number; exterior360?: string[]; interior360?: string[]; gallery?: string[] }>;
@@ -42,6 +44,31 @@ export function FullGarage({
     () => exteriorFrames[(frameIndex + exteriorFrames.length) % exteriorFrames.length],
     [exteriorFrames, frameIndex],
   );
+
+  const shareHero = async () => {
+    if (!hero) return;
+    const url =
+      typeof window !== "undefined"
+        ? `${window.location.origin}/vehicle/${hero.vin}`
+        : `/vehicle/${hero.vin}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `${hero.year} ${hero.make} ${hero.model}`,
+          url,
+        });
+        return;
+      } catch {
+        // user dismissed
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      alert("Link copied to clipboard");
+    } catch {
+      alert("Sharing not available in this browser");
+    }
+  };
 
   useEffect(() => {
     const maxFrames = Math.max(exteriorFrames.length, 1);
@@ -127,6 +154,33 @@ export function FullGarage({
                   alt={`${hero.make} ${hero.model} 360 view`}
                   className="h-full w-full object-cover"
                   loading="lazy"
+                />
+              </div>
+            )}
+            {hero && (
+              <div className="absolute bottom-4 right-4 flex flex-col items-end gap-2">
+                <SaveButton
+                  active={savedChecker(hero.vin)}
+                  onToggle={() => onToggleSave(hero.vin)}
+                  label="Save vehicle"
+                  className="pointer-events-auto"
+                />
+                <IconButton
+                  icon={
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={1.6}
+                      className="h-5 w-5"
+                    >
+                      <path d="M4 12h16M12 4v16" />
+                    </svg>
+                  }
+                  label="Share"
+                  onClick={shareHero}
+                  className="pointer-events-auto"
                 />
               </div>
             )}

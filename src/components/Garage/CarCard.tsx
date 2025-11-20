@@ -33,9 +33,9 @@ export function CarCard({
 
   return (
     <div
-      className="flex w-full gap-3 rounded-2xl border border-[#E0E4EC] bg-white p-4 shadow-md transition hover:-translate-y-0.5 hover:border-[#C5CCD8] hover:shadow-lg"
+      className="flex heigh-24 w-full gap-3 rounded-2xl border border-[#E0E4EC] bg-white p-4 shadow-md transition hover:-translate-y-0.5 hover:border-[#C5CCD8] hover:shadow-lg"
     >
-      <div className="relative h-28 w-36 overflow-hidden rounded-lg bg-slate-100">
+      <div className="relative h-42 w-42 overflow-hidden rounded-lg bg-slate-100">
         <img
           src={thumbnail}
           alt={`${year} ${make} ${model}`}

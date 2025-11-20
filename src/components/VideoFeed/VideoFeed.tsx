@@ -81,10 +81,10 @@ export function VideoFeed({
       : "/explore";
 
   return (
-    <div className="flex h-full w-full items-center justify-center overflow-hidden bg-transparent">
+    <div className="flex h-[calc(100vh-80px)] w-full items-center justify-center overflow-hidden bg-transparent">
       <div
         key={activeVideo.id}
-        className="w-full max-w-xl scale-100 animate-[fadeIn_220ms_ease-out]"
+        className="w-full max-w-[700px] scale-100 animate-[fadeIn_220ms_ease-out] px-2"
       >
         <VideoPlayer
           key={activeVideo.id}
